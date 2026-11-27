@@ -1,0 +1,414 @@
+
+@import "tailwindcss";
+
+/* NOVA Design System */
+@theme inline {
+  --color-ink: #16123a;
+  --color-ink-2: #1f1a52;
+  --color-ink-3: #2b2570;
+  --color-cream: #f7f2ea;
+  --color-mist: #bdb8e8;
+  --color-flame: #ff6435;
+  --color-lilac: #a99dff;
+  --color-mint: #7be0c3;
+
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-dmsans), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Theme variables */
+:root {
+  color-scheme: dark;
+
+  --nova-page: #16123a;
+  --nova-surface: #1f1a52;
+  --nova-surface-raised: #2b2570;
+  --nova-text: #f7f2ea;
+  --nova-muted: #bdb8e8;
+  --nova-border: rgba(255, 255, 255, 0.1);
+  --nova-header: rgba(22, 18, 58, 0.8);
+  --nova-input: #1f1a52;
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+
+  --nova-page: #f7f7fb;
+  --nova-surface: #ffffff;
+  --nova-surface-raised: #eeedf7;
+  --nova-text: #191633;
+  --nova-muted: #68647f;
+  --nova-border: rgba(25, 22, 51, 0.12);
+  --nova-header: rgba(247, 247, 251, 0.86);
+  --nova-input: #f0eff7;
+}
+
+/* Theme utility classes */
+.nova-page {
+  background-color: var(--nova-page);
+  color: var(--nova-text);
+}
+
+.nova-surface {
+  background-color: var(--nova-surface);
+}
+
+.nova-surface-raised {
+  background-color: var(--nova-surface-raised);
+}
+
+.nova-text {
+  color: var(--nova-text);
+}
+
+.nova-muted {
+  color: var(--nova-muted);
+}
+
+.nova-border {
+  border-color: var(--nova-border);
+}
+
+.nova-header {
+  background-color: var(--nova-header);
+}
+
+.nova-input {
+  background-color: var(--nova-input);
+  color: var(--nova-text);
+  border: 1px solid var(--nova-border);
+}
+
+.nova-input::placeholder {
+  color: var(--nova-muted);
+}
+
+/* Global styles */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--nova-page);
+    background-image:
+      radial-gradient(
+        60rem 40rem at 85% -5%,
+        rgba(169, 157, 255, 0.22),
+        transparent 60%
+      ),
+      radial-gradient(
+        45rem 35rem at -10% 35%,
+        rgba(255, 100, 53, 0.12),
+        transparent 60%
+      );
+    background-attachment: fixed;
+    color: var(--nova-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    transition:
+      background-color 250ms ease,
+      color 250ms ease;
+  }
+
+  html[data-theme="light"] body {
+    background-image:
+      radial-gradient(
+        60rem 40rem at 85% -5%,
+        rgba(169, 157, 255, 0.15),
+        transparent 60%
+      ),
+      radial-gradient(
+        45rem 35rem at -10% 35%,
+        rgba(255, 100, 53, 0.08),
+        transparent 60%
+      );
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
+
+  ::selection {
+    background: var(--color-flame);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-flame);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+/* Hero background enhancement */
+.hero-background {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at 75% 20%,
+      rgba(169, 157, 255, 0.22),
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 15% 75%,
+      rgba(255, 100, 53, 0.14),
+      transparent 40%
+    ),
+    linear-gradient(
+      135deg,
+      #16123a 0%,
+      #1f1a52 55%,
+      #16123a 100%
+    );
+}
+
+html[data-theme="light"] .hero-background {
+  background:
+    radial-gradient(
+      ellipse at 75% 20%,
+      rgba(169, 157, 255, 0.3),
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 15% 75%,
+      rgba(255, 100, 53, 0.14),
+      transparent 40%
+    ),
+    linear-gradient(
+      135deg,
+      #eeebff 0%,
+      #f7f2ea 55%,
+      #f2efff 100%
+    );
+}
+
+.hero-background::before {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  top: -180px;
+  right: -100px;
+  border-radius: 50%;
+  background: rgba(169, 157, 255, 0.12);
+  filter: blur(90px);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.hero-background::after {
+  content: "";
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  bottom: -180px;
+  left: -100px;
+  border-radius: 50%;
+  background: rgba(255, 100, 53, 0.12);
+  filter: blur(90px);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Hero entrance animation */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero-rise {
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--delay, 0ms);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Marquee animation */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: marquee 40s linear infinite;
+}
+
+/* Portfolio image enhancement */
+.portfolio-image {
+  overflow: hidden;
+  border-radius: 24px;
+}
+
+.portfolio-image img {
+  transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.portfolio-image:hover img {
+  transform: scale(1.05);
+}
+
+/* Responsive enhancements */
+@media (max-width: 768px) {
+  .hero-background::before {
+    width: 260px;
+    height: 260px;
+  }
+
+  .hero-background::after {
+    width: 220px;
+    height: 220px;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-rise,
+  .marquee-track {
+    animation: none;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .portfolio-image img {
+    transition: none;
+  }
+}
+
+/* =========================================
+   NOVA LIGHT THEME - EXISTING COMPONENTS
+========================================= */
+
+html[data-theme="light"] .bg-ink {
+  background-color: #f7f7fb !important;
+}
+
+html[data-theme="light"] .bg-ink\/80 {
+  background-color: rgba(247, 247, 251, 0.86) !important;
+}
+
+html[data-theme="light"] .bg-ink-2 {
+  background-color: #eeedf7 !important;
+}
+
+html[data-theme="light"] .bg-ink-3 {
+  background-color: #e5e2f2 !important;
+}
+
+html[data-theme="light"] .text-cream {
+  color: #191633 !important;
+}
+
+html[data-theme="light"] .text-mist {
+  color: #68647f !important;
+}
+
+html[data-theme="light"] .border-white\/10 {
+  border-color: rgba(25, 22, 51, 0.12) !important;
+}
+
+/* Contact form and chat input fields */
+html[data-theme="light"] input,
+html[data-theme="light"] textarea,
+html[data-theme="light"] select {
+  color: #191633;
+}
+
+html[data-theme="light"] input::placeholder,
+html[data-theme="light"] textarea::placeholder {
+  color: #85819a;
+}
+
+/* Keep orange buttons readable */
+html[data-theme="light"] .bg-flame {
+  color: #16123a;
+}
+
+/* Hero section */
+html[data-theme="light"] .hero-background {
+  background:
+    radial-gradient(
+      ellipse at 75% 20%,
+      rgba(169, 157, 255, 0.3),
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 15% 75%,
+      rgba(255, 100, 53, 0.14),
+      transparent 40%
+    ),
+    linear-gradient(
+      135deg,
+      #eeebff 0%,
+      #f7f2ea 55%,
+      #f2efff 100%
+    );
+}
+
+/* Smooth theme transition */
+body,
+header,
+footer,
+section,
+nav,
+article,
+input,
+textarea,
+button {
+  transition:
+    background-color 250ms ease,
+    border-color 250ms ease,
+    color 250ms ease;
+}
+
+/* Preserve image hover animation */
+.portfolio-image img {
+  transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+/* Fix scrolling marquee visibility in light theme */
+html[data-theme="light"] .marquee,
+html[data-theme="light"] .marquee-track {
+  background-color: #e8e3f5 !important;
+}
+
+html[data-theme="light"] .marquee,
+html[data-theme="light"] .marquee-track,
+html[data-theme="light"] .marquee span {
+  color: #252044 !important;
+  opacity: 1 !important;
+}

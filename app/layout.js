@@ -77,9 +77,8 @@ export const viewport = {
 
 const themeScript = `
   try {
-    const savedTheme = localStorage.getItem("nova-theme");
-    document.documentElement.dataset.theme =
-      savedTheme === "light" ? "light" : "dark";
+    localStorage.setItem("nova-theme", "dark");
+    document.documentElement.dataset.theme = "dark";
   } catch (error) {
     document.documentElement.dataset.theme = "dark";
   }

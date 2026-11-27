@@ -281,8 +281,9 @@ html[data-theme="light"] .hero-background {
   transform: none;
 }
 
+
 /* =========================================
-   MARQUEE
+   NOVA MARQUEE - TRANSPARENT IN BOTH THEMES
 ========================================= */
 
 @keyframes marquee {
@@ -291,67 +292,70 @@ html[data-theme="light"] .hero-background {
   }
 }
 
+/* Main marquee wrapper */
 .marquee {
   width: 100%;
-  overflow: hidden;
-  background: var(--nova-marquee-bg) !important;
-  color: var(--nova-marquee-text) !important;
+  overflow: hidden !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  color: var(--nova-text) !important;
+
+  padding: 0 !important;
+  margin: 0 !important;
+
   border: none !important;
   box-shadow: none !important;
   outline: none !important;
 }
 
+/* Scrolling content */
 .marquee-track {
   display: flex;
   width: max-content;
   animation: marquee 40s linear infinite;
+
   background: transparent !important;
-  color: var(--nova-marquee-text) !important;
+  background-color: transparent !important;
+  color: var(--nova-text) !important;
+
+  padding: 12px 0 !important;
+  margin: 0 !important;
+
   border: none !important;
   box-shadow: none !important;
 }
 
-/* Marquee text */
-.marquee span,
-.marquee-track span {
-  color: var(--nova-marquee-text) !important;
-  opacity: 1 !important;
-}
-
-/* Orange separators */
-.marquee .marquee-separator,
-.marquee-track .marquee-separator {
-  color: var(--nova-marquee-separator) !important;
-  opacity: 1 !important;
-}
-
-/* Remove unwanted horizontal lines */
-.marquee,
-.marquee-track {
+/* Remove unwanted lines and backgrounds */
+.marquee *,
+.marquee-track * {
+  background: transparent !important;
   border-top: none !important;
   border-bottom: none !important;
   box-shadow: none !important;
 }
 
-/* Light theme marquee */
-html[data-theme="light"] .marquee,
-html[data-theme="light"] .marquee-track {
-  background-color: #e8e3f5 !important;
+/* Text colour in dark theme */
+html[data-theme="dark"] .marquee span,
+html[data-theme="dark"] .marquee-track span {
+  color: #f7f2ea !important;
+  opacity: 1 !important;
 }
 
-html[data-theme="light"] .marquee,
-html[data-theme="light"] .marquee-track,
+/* Text colour in light theme */
 html[data-theme="light"] .marquee span,
 html[data-theme="light"] .marquee-track span {
   color: #191633 !important;
   opacity: 1 !important;
 }
 
-/* Preserve orange separators in light mode */
-html[data-theme="light"] .marquee .marquee-separator,
-html[data-theme="light"] .marquee-track .marquee-separator {
+/* Orange separators in both themes */
+.marquee .marquee-separator,
+.marquee-track .marquee-separator {
   color: #ff6435 !important;
+  opacity: 1 !important;
 }
+
+
 
 /* =========================================
    PORTFOLIO IMAGE ENHANCEMENT

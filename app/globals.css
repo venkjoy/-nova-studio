@@ -11,7 +11,7 @@
   --color-ink-3: #2b2570;
   --color-cream: #f7f2ea;
   --color-mist: #bdb8e8;
-  --color-flame: #7be0c3;
+  --color-flame: #ff6435;
   --color-lilac: #a99dff;
   --color-mint: #7be0c3;
 
@@ -34,10 +34,11 @@
   --nova-border: rgba(255, 255, 255, 0.1);
   --nova-header: rgba(22, 18, 58, 0.8);
   --nova-input: #1f1a52;
-  --nova-accent: #7be0c3;
+
+  --nova-accent: #ff6435;
   --nova-marquee-bg: #1f1a52;
   --nova-marquee-text: #f7f2ea;
-  --nova-marquee-separator: #7be0c3;
+  --nova-marquee-separator: #ff6435;
 }
 
 html[data-theme="light"] {
@@ -51,10 +52,11 @@ html[data-theme="light"] {
   --nova-border: rgba(25, 22, 51, 0.12);
   --nova-header: rgba(247, 242, 234, 0.9);
   --nova-input: #ffffff;
-  --nova-accent: #287e68;
+
+  --nova-accent: #ff6435;
   --nova-marquee-bg: #e8e3f5;
   --nova-marquee-text: #191633;
-  --nova-marquee-separator: #287e68;
+  --nova-marquee-separator: #ff6435;
 }
 
 /* =========================================
@@ -121,7 +123,7 @@ html[data-theme="light"] {
       ),
       radial-gradient(
         45rem 35rem at -10% 35%,
-        rgba(123, 224, 195, 0.08),
+        rgba(255, 100, 53, 0.12),
         transparent 60%
       );
     background-attachment: fixed;
@@ -142,7 +144,7 @@ html[data-theme="light"] {
       ),
       radial-gradient(
         45rem 35rem at -10% 35%,
-        rgba(123, 224, 195, 0.08),
+        rgba(255, 100, 53, 0.08),
         transparent 60%
       );
   }
@@ -181,7 +183,7 @@ html[data-theme="light"] {
     ),
     radial-gradient(
       ellipse at 15% 75%,
-      rgba(123, 224, 195, 0.1),
+      rgba(255, 100, 53, 0.14),
       transparent 40%
     ),
     linear-gradient(
@@ -201,7 +203,7 @@ html[data-theme="light"] .hero-background {
     ),
     radial-gradient(
       ellipse at 15% 75%,
-      rgba(123, 224, 195, 0.12),
+      rgba(255, 100, 53, 0.12),
       transparent 40%
     ),
     linear-gradient(
@@ -234,7 +236,7 @@ html[data-theme="light"] .hero-background {
   bottom: -180px;
   left: -100px;
   border-radius: 50%;
-  background: rgba(123, 224, 195, 0.1);
+  background: rgba(255, 100, 53, 0.12);
   filter: blur(90px);
   z-index: -1;
   pointer-events: none;
@@ -295,8 +297,6 @@ html[data-theme="light"] .hero-background {
   background: var(--nova-marquee-bg) !important;
   color: var(--nova-marquee-text) !important;
   border: none !important;
-  border-top: none !important;
-  border-bottom: none !important;
   box-shadow: none !important;
   outline: none !important;
 }
@@ -311,28 +311,46 @@ html[data-theme="light"] .hero-background {
   box-shadow: none !important;
 }
 
-/* Marquee text visibility */
+/* Marquee text */
 .marquee span,
 .marquee-track span {
   color: var(--nova-marquee-text) !important;
   opacity: 1 !important;
 }
 
-/* Mint separators */
+/* Orange separators */
 .marquee .marquee-separator,
 .marquee-track .marquee-separator {
   color: var(--nova-marquee-separator) !important;
   opacity: 1 !important;
 }
 
-/* Remove horizontal borders from marquee elements */
+/* Remove unwanted horizontal lines */
 .marquee,
-.marquee-track,
-.marquee *,
-.marquee-track * {
+.marquee-track {
   border-top: none !important;
   border-bottom: none !important;
   box-shadow: none !important;
+}
+
+/* Light theme marquee */
+html[data-theme="light"] .marquee,
+html[data-theme="light"] .marquee-track {
+  background-color: #e8e3f5 !important;
+}
+
+html[data-theme="light"] .marquee,
+html[data-theme="light"] .marquee-track,
+html[data-theme="light"] .marquee span,
+html[data-theme="light"] .marquee-track span {
+  color: #191633 !important;
+  opacity: 1 !important;
+}
+
+/* Preserve orange separators in light mode */
+html[data-theme="light"] .marquee .marquee-separator,
+html[data-theme="light"] .marquee-track .marquee-separator {
+  color: #ff6435 !important;
 }
 
 /* =========================================
@@ -396,13 +414,18 @@ html[data-theme="light"] textarea::placeholder {
   color: #85819a;
 }
 
-/* Mint accent buttons */
+/* Orange buttons */
 .bg-flame {
-  background-color: var(--color-flame);
+  background-color: #ff6435;
 }
 
 html[data-theme="light"] .bg-flame {
   color: #16123a;
+}
+
+/* Orange hover accents */
+html[data-theme="light"] .hover\:bg-flame:hover {
+  background-color: #ff6435 !important;
 }
 
 /* =========================================

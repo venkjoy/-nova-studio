@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -8,7 +9,9 @@ export default function ChatAssistant() {
   const [open, setOpen] = useState(false);
   const [typing, setTyping] = useState(false);
   const [input, setInput] = useState("");
-  const [messages, setMessages] = useState([{ id: 0, role: "bot", text: greeting }]);
+  const [messages, setMessages] = useState([
+    { id: 0, role: "bot", text: greeting },
+  ]);
 
   const nextId = useRef(1);
   const timer = useRef(null);
@@ -27,7 +30,11 @@ export default function ChatAssistant() {
 
   useEffect(() => {
     if (!open) return;
-    const onKey = (event) => event.key === "Escape" && setOpen(false);
+
+    const onKey = (event) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
@@ -36,14 +43,22 @@ export default function ChatAssistant() {
     const question = text.trim();
     if (!question || typing) return;
 
-    setMessages((prev) => [...prev, { id: nextId.current++, role: "user", text: question }]);
+    setMessages((prev) => [
+      ...prev,
+      { id: nextId.current++, role: "user", text: question },
+    ]);
+
     setInput("");
     setTyping(true);
 
-    // Short delay so the reply feels conversational.
     timer.current = setTimeout(() => {
       const reply = getReply(question);
-      setMessages((prev) => [...prev, { id: nextId.current++, role: "bot", ...reply }]);
+
+      setMessages((prev) => [
+        ...prev,
+        { id: nextId.current++, role: "bot", ...reply },
+      ]);
+
       setTyping(false);
     }, 450);
   }
@@ -66,19 +81,39 @@ export default function ChatAssistant() {
               <span className="grid h-9 w-9 place-items-center rounded-full bg-flame text-ink">
                 <Sparkles size={18} />
               </span>
+
               <div>
-                <p className="font-display text-base font-semibold leading-tight">NOVA assistant</p>
-                <p className="text-xs text-mist">Answers instantly, no sign-up</p>
+                <p className="font-display text-base font-semibold leading-tight">
+                  NOVA assistant
+                </p>
+                <p className="text-xs text-mist">
+                  Answers instantly, no sign-up
+                </p>
               </div>
             </div>
-            <button type="button" onClick={() => setOpen(false)} aria-label="Close assistant" className="rounded-full p-1.5 text-mist hover:text-cream">
+
+            <button
+              type="button"
+              onClick={() => setOpen(false)}
+              aria-label="Close assistant"
+              className="rounded-full p-1.5 text-mist hover:text-cream"
+            >
               <X size={20} />
             </button>
           </header>
 
-          <div role="log" aria-live="polite" className="flex-1 space-y-3 overflow-y-auto px-4 py-4">
+          <div
+            role="log"
+            aria-live="polite"
+            className="flex-1 space-y-3 overflow-y-auto px-4 py-4"
+          >
             {messages.map((message) => (
-              <div key={message.id} className={`flex ${message.role === "user" ? "justify-end" : "justify-start"}`}>
+              <div
+                key={message.id}
+                className={`flex ${
+                  message.role === "user" ? "justify-end" : "justify-start"
+                }`}
+              >
                 <div
                   className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-6 ${
                     message.role === "user"
@@ -87,6 +122,7 @@ export default function ChatAssistant() {
                   }`}
                 >
                   <p>{message.text}</p>
+
                   {message.link && (
                     <a
                       href={message.link.href}
@@ -101,7 +137,10 @@ export default function ChatAssistant() {
             ))}
 
             {typing && (
-              <div className="flex justify-start" aria-label="Assistant is typing">
+              <div
+                className="flex justify-start"
+                aria-label="Assistant is typing"
+              >
                 <div className="flex gap-1.5 rounded-2xl rounded-bl-md bg-white/10 px-4 py-4">
                   <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-mist" />
                   <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-mist [animation-delay:120ms]" />
@@ -109,6 +148,7 @@ export default function ChatAssistant() {
                 </div>
               </div>
             )}
+
             <div ref={endRef} />
           </div>
 
@@ -125,8 +165,14 @@ export default function ChatAssistant() {
             ))}
           </div>
 
-          <form onSubmit={handleSubmit} className="flex gap-2 border-t border-white/10 p-3">
-            <label htmlFor="chat-input" className="sr-only">Ask a question</label>
+          <form
+            onSubmit={handleSubmit}
+            className="flex gap-2 border-t border-white/10 p-3"
+          >
+            <label htmlFor="chat-input" className="sr-only">
+              Ask a question
+            </label>
+
             <input
               id="chat-input"
               ref={inputRef}
@@ -136,6 +182,7 @@ export default function ChatAssistant() {
               autoComplete="off"
               className="min-w-0 flex-1 rounded-full border border-white/15 bg-ink px-4 py-2.5 text-sm placeholder:text-mist/50 focus:border-flame focus:outline-none"
             />
+
             <button
               type="submit"
               aria-label="Send message"
@@ -148,14 +195,27 @@ export default function ChatAssistant() {
         </section>
       )}
 
+      {/* Floating Assistant Button */}
       <button
         type="button"
         onClick={() => setOpen(!open)}
         aria-label={open ? "Close assistant" : "Open assistant"}
         aria-expanded={open}
-        className="grid h-14 w-14 place-items-center rounded-full bg-flame text-ink shadow-xl shadow-black/30 transition-transform hover:-translate-y-1"
+        className="inline-flex h-14 items-center justify-center gap-2 rounded-full bg-flame px-5 text-ink shadow-xl shadow-black/30 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl"
       >
-        {open ? <X size={24} /> : <MessageCircle size={24} />}
+        {open ? (
+          <X size={24} />
+        ) : (
+          <>
+            <MessageCircle size={22} />
+
+            <span className="text-sm font-semibold">
+              Assistant
+            </span>
+
+         
+          </>
+        )}
       </button>
     </div>
   );
